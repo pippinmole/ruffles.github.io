@@ -1,0 +1,5 @@
+:HL["/_next/static/chunks/1sp450nlqb0i-.css","style"]
+:HL["/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"project","h":96,"c":"$Q2"}]]
+0:{"b":"kixV4VA-X8LyQ0e3nOjTL","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
