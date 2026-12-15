@@ -4,7 +4,7 @@ My portfolio and blog. It is a static [Next.js](https://nextjs.org) site, with p
 
 ## Development
 
-You need [Bun](https://bun.sh) and Node 22 or later.
+You need [Bun](https://bun.sh).
 
 ```sh
 bun install
