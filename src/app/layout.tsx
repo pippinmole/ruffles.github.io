@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
+import { shareImage } from '@/lib/og';
 import { site } from '@/lib/site';
 
 import './global.css';
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   title: { default: site.name, template: `%s | ${site.name}` },
   description: site.description,
   alternates: { types: { 'application/rss+xml': '/index.xml' } },
-  openGraph: { siteName: site.name, type: 'website', images: '/og.jpg' },
+  openGraph: { type: 'website', ...shareImage('/home', `${site.name}. ${site.tagline}`) },
   twitter: { card: 'summary_large_image', creator: '@pippinmole' },
   icons: '/favicon.ico',
 };

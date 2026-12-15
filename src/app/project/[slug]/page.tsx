@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 
 import { Article } from '@/components/article';
 import { mdxComponents } from '@/components/mdx';
+import { shareImage } from '@/lib/og';
 import { getProjects, projects } from '@/lib/source';
 
 type Props = PageProps<'/project/[slug]'>;
@@ -16,13 +17,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.getPage([slug]);
   if (!project) notFound();
-  const { title, description, cover } = project.data;
+  const { title, description } = project.data;
 
   return {
     title,
     description,
     alternates: { canonical: `${project.url}/` },
-    openGraph: { type: 'article', title, description, images: cover?.src ?? '/og.jpg' },
+    openGraph: {
+      type: 'article',
+      title,
+      description,
+      ...shareImage(project.url, `${title}. ${description}`),
+    },
   };
 }
 

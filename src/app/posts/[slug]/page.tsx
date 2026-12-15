@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 
 import { Article } from '@/components/article';
 import { mdxComponents } from '@/components/mdx';
+import { shareImage } from '@/lib/og';
 import { formatDate } from '@/lib/site';
 import { getPosts, posts } from '@/lib/source';
 
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       publishedTime: date.toISOString(),
-      images: '/og.jpg',
+      ...shareImage(post.url, title),
     },
   };
 }

@@ -1,6 +1,7 @@
 export const site = {
   url: 'https://ruffles.pw',
   name: 'Jonathan Ruffles',
+  tagline: 'Full-stack engineer and founder of emalias.app',
   description:
     'Jonathan Ruffles is a full-stack engineer at Redgate and the founder of emalias.app, a privacy-focused email aliasing service.',
 };

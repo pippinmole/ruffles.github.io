@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { ProjectList } from '@/components/project-list';
+import { shareImage } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Projects',
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
     canonical: '/project/',
     types: { 'application/rss+xml': '/project/index.xml' },
   },
+  openGraph: { type: 'website', ...shareImage('/project', 'Projects by Jonathan Ruffles') },
 };
 
 export default function ProjectsPage() {
