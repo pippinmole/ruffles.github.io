@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "sortImports": true,
+  "sortTailwindcss": true,
+  "ignorePatterns": ["content", "public", "out", ".next", ".source", "next-env.d.ts"]
+}

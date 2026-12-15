@@ -1,0 +1,43 @@
+---
+title: "emalias.app"
+description: "A privacy-focused email aliasing service I founded and run on my own, with more than 500 users."
+date: 2024-01-01
+ongoing: true
+order: 1
+stack: ["Go", "Next.js", "PostgreSQL", "Prometheus", "Grafana"]
+cover:
+  src: /img/emalias/emalias-home.webp
+  alt: "The emalias.app home page, headed: Shut spam down the moment it starts"
+---
+
+emalias.app gives you a separate email address for every service you sign up to, and forwards the mail to your real inbox. When an address starts getting spam, you switch it off. It's a freemium alternative to SimpleLogin, Apple's Hide My Email and Proton's hide-my-email aliases, and it works on your own domain too.
+
+It's live at [emalias.app](https://emalias.app/).
+
+<Figure src="/img/emalias/emalias-dashboard.webp" width={1480} height={915} alt="The emalias.app dashboard, listing aliases and how many emails each has received" />
+
+## Breach alerts
+
+It checks every alias against known data breaches. Each service has its own address, so a breached alias also tells you who leaked it.
+
+<Figure src="/img/emalias/emalias-breaches.webp" width={1346} height={628} alt="A list of aliases being monitored, with one flagged as breached and the rest clean" />
+
+## PGP encryption
+
+Add a PGP key to a mailbox and every email is encrypted before it's forwarded there.
+
+<Figure src="/img/emalias/emalias-pgp.webp" width={1346} height={656} alt="Three steps: a message is drafted, encrypted with the recipient's key, then delivered" />
+
+## How it's built
+
+The backend is written in Go. The API and front end are Next.js.
+
+## Running it
+
+I've built and run it solo since 2024. That includes the mail server, which handles over 10,000 emails a month for more than 500 free and paid users.
+
+Prometheus, Grafana, Loki and pg_exporter watch over it. They help me detect brute-force attempts, and tell me about new CVEs across the stack.
+
+## Finding users
+
+I track how the site does in search with Google Search Console, and use Google Keyword Planner to decide what to write about on its blog.

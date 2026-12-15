@@ -1,0 +1,45 @@
+---
+title: "GetChain"
+description: "A website and REST API that puts several blockchain APIs behind a single endpoint."
+date: 2021-10-10
+order: 7
+stack: ["C#", "Razor Pages", "MongoDB"]
+cover:
+  src: /img/getchain/getchain-frontpage.webp
+  alt: "GetChain homepage"
+---
+
+<Figure src="/img/getchain/getchain-frontpage.webp" width={1913} height={945} alt="GetChain homepage: Bringing blockchains together" />
+
+GetChain is deployed to [https://getchain.dev/](https://getchain.dev/).  
+The source code is here: [https://github.com/pippinmole/getchain/](https://github.com/pippinmole/getchain/).
+
+## TL;DR
+
+GetChain aggregates the API endpoints of these blockchains under a single domain:
+* Binance Smart Chain
+* Ethereum
+* Goerli
+* Kovan
+* Rinkeby
+* Ropsten
+
+## Technologies
+
+GetChain was written in C# using [Razor Pages](https://docs.microsoft.com/en-us/aspnet/core/razor-pages/?view=aspnetcore-6.0). I decided to use Razor Pages because I needed a framework that has a backend (for user accounts, generating and storing API keys etc).
+
+For the database, I pretty much always go with [MongoDB](https://www.mongodb.com/) because it's a NoSQL (schema based) solution, meaning I can change a database schema and not have to rewrite any SQL statements.
+
+## Usage
+
+The front-end doesn't need to do anything but allow a user to create an account and generate an API key, so it's relatively simple.
+
+### Creating an API key
+
+<Clip src="/img/getchain/creating-api-key.mp4" width={1914} height={986} alt="Creating an API key" />
+
+### Using the API
+
+The homepage shows how to use the API in your program: 
+
+<Figure src="/img/getchain/how-to-use-api.png" width={1109} height={265} alt="GetChain homepage section showing an example API request" />
