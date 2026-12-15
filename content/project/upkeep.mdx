@@ -1,0 +1,23 @@
+---
+title: "upkeep.sh"
+description: "Self-hosted, open-source security monitoring for people who run a handful of small servers."
+date: 2026-09-01
+ongoing: true
+order: 2
+stack: ["Go", "Next.js", "PostgreSQL", "Docker"]
+cover:
+  src: /img/upkeep/upkeep-vulnerabilities.webp
+  alt: "The upkeep.sh vulnerabilities page for one server, split between its light and dark themes"
+---
+
+upkeep.sh tells you when a new CVE affects a server you run, whether it's in an OS package, a service or a Docker container. It ranks what it finds by real-world exploitation risk, so you know what to patch first.
+
+The source code is here: [https://github.com/pippinmole/upkeep.sh](https://github.com/pippinmole/upkeep.sh)
+
+<Figure src="/img/upkeep/upkeep-vulnerabilities.webp" width={1600} height={1000} alt="The upkeep.sh vulnerabilities page for one server, split between its light and dark themes" />
+
+## How it works
+
+A small agent runs on each server. It collects read-only facts, such as installed packages, listening ports and containers, and sends them to the platform. It opens no ports and can't run remote commands.
+
+The platform is a Go API and worker, a Next.js dashboard and a PostgreSQL database, all deployed as Docker images. The worker matches what the agents report against known vulnerabilities, then ranks them by whether they're being exploited already and how likely they are to be.

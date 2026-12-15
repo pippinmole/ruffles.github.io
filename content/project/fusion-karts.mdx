@@ -1,0 +1,35 @@
+---
+title: "Fusion Karts"
+description: "A multiplayer kart racer made in Unity as an official sample for Photon Fusion. I led the multiplayer work."
+date: 2021-12-09
+order: 3
+stack: ["Unity", "C#", "Photon Fusion"]
+cover:
+  src: /img/fusion-kart/fusionkart-screenshot.webp
+  alt: "Fusion Karts playtests: karts drifting, boosting, spinning out on a banana and collecting coins"
+  video: /img/fusion-kart/fusion-karts-compilation.mp4
+---
+
+## Introduction
+Fusion Karts is an arcade style karting game designed and created by **Daniel, Hucota and Me**. It is influenced by the Mario Kart franchise, and **supports multiplayer and game controllers**.
+
+The project sample can be found here: [https://doc.photonengine.com/en-us/fusion/current/samples/game-samples/fusion-karts](https://doc.photonengine.com/en-us/fusion/current/samples/game-samples/fusion-karts)
+
+## The Story
+It started off when I saw that Dan and Hucota were looking for somebody to help with adding multiplayer to their game. Since I had past experience in multiplayer programming, I took the job. We started with [Photon Bolt](https://www.photonengine.com/bolt) as our networking solution, as I was most familiar with Bolt.
+
+As time progressed, we found out that the physics simulation in Bolt wasn't up to spec with what we wanted. When the player's kart would collide with other karts, it would jitter and cause all sorts of issues which even the developers of Bolt couldn't help us with.
+
+Nonetheless, we progressed through with the migration and had a few playtests. Not everything worked, but we got driving networked. This was one of our first running instances:
+
+<Clip src="/img/fusion-kart/bolt-first-playtest.mp4" width={480} height={270} alt="First playtest running on Photon Bolt" />
+
+It was about this time that one of the Photon team suggested to us that we use their new networking package, [Photon Fusion](https://doc.photonengine.com/en-us/fusion/current/getting-started/fusion-intro), and that they would pay us to create a sample for them to put on their website! Bingo! They promised better physics interactions, and easier workflow, and of course, we took the offer.
+
+This was new technology to us, and so we had to get used to this new workflow. It was quite different to Bolt, however it was trivial to get a test project working + we even got a physic test working on the first day.
+
+<Clip src="/img/fusion-kart/fusion-first-playtest.mp4" width={480} height={212} alt="Kart physics test after moving to Photon Fusion" />
+
+<Clip src="/img/fusion-kart/fusion-coin-and-bananas.mp4" width={480} height={300} alt="Karts picking up coins and dropping bananas" />
+
+<YouTube id="QRvlgWAnaks" title="Fusion Karts gameplay" />

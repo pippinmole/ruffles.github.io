@@ -1,0 +1,179 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The palette is sampled from the Decay farm scene on the home page. */
+:root {
+  color-scheme: light;
+  --page: #f4f7fc;
+  --panel: #ffffff;
+  --ink: #0d1b3d;
+  --muted: #4d5b84;
+  --line: #d2dbec;
+  --sky: #0a4fc4;
+  --barn: #a3203c;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #0a1230;
+  --panel: #121c44;
+  --ink: #e8eefc;
+  --muted: #a6b3d8;
+  --line: #26336a;
+  --sky: #8ab4ff;
+  --barn: #ff8b9f;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-sky: var(--sky);
+  --color-barn: var(--barn);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 2rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    background: var(--sky);
+    color: var(--page);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Headings use the widest, heaviest cut of Archivo. */
+@utility display {
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+@utility shell {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+@utility text-link {
+  color: var(--sky);
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Night falls on the farm in dark mode. */
+.farm {
+  transition: filter 700ms ease;
+}
+
+.dark .farm {
+  filter: brightness(0.42) saturate(0.85) hue-rotate(8deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .farm {
+    transition: none;
+  }
+}
+
+/* Unlayered on purpose: these must beat the typography plugin, which ships as utilities. */
+.prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--sky);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--barn);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--ink);
+  --tw-prose-pre-code: var(--ink);
+  --tw-prose-pre-bg: var(--panel);
+  max-width: none;
+  overflow-wrap: break-word;
+}
+
+.prose :where(h2, h3, h4) {
+  font-stretch: 112%;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.prose :where(h2, h3, h4) a {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.prose :where(a) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.prose :where(blockquote) {
+  font-style: normal;
+  font-weight: 400;
+}
+
+.prose :where(blockquote p)::before,
+.prose :where(blockquote p)::after,
+.prose :where(code)::before,
+.prose :where(code)::after {
+  content: none;
+}
+
+.prose :where(:not(pre) > code) {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-weight: 500;
+  padding: 0.1em 0.35em;
+}
+
+.prose pre {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  line-height: 1.6;
+}
+
+.shiki span {
+  color: var(--shiki-light);
+}
+
+.dark .shiki span {
+  color: var(--shiki-dark);
+}

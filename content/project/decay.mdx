@@ -1,0 +1,127 @@
+---
+title: "Decay"
+description: "An open-world multiplayer survival game I designed, modelled and programmed on my own. It never got finished."
+date: 2022-01-16
+order: 4
+stack: ["Unity", "C#", "Photon Bolt", "Blender"]
+cover:
+  src: /img/decay-photodump/7ae5c81a2602152606fe60555d0de0bf.webp
+  alt: "Golden grass and pine trees at dusk in Decay"
+  video: /img/decay-photodump/7ae5c81a2602152606fe60555d0de0bf.mp4
+---
+
+**Please Note**: This project did not get finished. [See more here](#the-downfall)
+
+## TL;DR
+
+Decay is an open-world multiplayer low-poly game designed and programmed by myself. Some of the features include a modular building system, persistent saving, 
+
+## The Beginning
+
+One of my favourite games when I was 16 was [Rust](https://store.steampowered.com/app/252490/Rust/), an open-world survival game where you fight other players and raid their bases to gain items. Coincidentally the style of the game is very close to how I wanted to make my dream game.
+
+As a hobbyist game developer, it was always interesting looking at the underlying source code of Unity games to see how popular games worked. You can use tools such as [JetBrains dotPeek](https://www.jetbrains.com/decompiler/) to decompile C# DLL libraries, which is what non-IL2CPP Unity games build to.
+
+<Figure src="/img/decay/jetbrains-dotpeek-assembly.png" width={939} height={311} alt="A Unity game assembly decompiled in JetBrains dotPeek" />
+
+## Art
+
+Check out my [Twitter](https://twitter.com/pippinmole) to see some of the posts I made about Decay artwork.
+
+I used [Blender](https://www.blender.org/) to create all my 3D models, mainly because it is simple to use and free to use. As Decay was a survival game, I decided to create models in order of how the game would progress (wood, stone THEN metal). This means I needed a tree.
+
+<Figure src="/img/decay/decay-tree-1.png" width={612} height={425} alt="First low-poly tree model for Decay" maxHeight={300} />
+
+Hmm... Not enough variation... More tree.
+
+<Figure src="/img/decay/decay-tree-2.png" width={801} height={446} alt="Several low-poly tree variations" maxHeight={300} />
+
+Great! Now I only needed a couple more things:
+* Axes
+* Guns
+* Player Models (with animations)
+* Building blocks (foundation, wall, doorway, door, roof, ramp, beds) all in varying materials
+* Vegetation (with shaders)
+* ...
+
+<Figure src="/img/decay/decay-modelshowcase.webp" width={1022} height={358} alt="A small collection of models made for Decay" caption="A small collection of models made for Decay" />
+
+That should be it! Just import all of the models, and we should have a working game!
+
+**Wrong.**
+
+## Networking
+
+Yes I made it multiplayer, because it isn't aleady a behemoth task to create a fully working open-world survival game.
+
+The networking package I used was [Photon Bolt](https://www.photonengine.com/bolt). This was because I was already familiar with the Photon ecosystem and Bolt was the latest package at the time.
+
+Bolt makes it really easy for you to implement multiplayer into a game. They support input commands, much like many of the Source projects do. This means that instead of synchronising a position every tick, you synchronise inputs and infer the positions from the inputs:
+
+<Figure src="/img/decay/decay-commands.png" width={432} height={361} alt="Photon Bolt command definition with player inputs and results" />
+
+This makes it harder for cheaters to fly around the map like you can find in games like Fall Guys and GTA 5.
+
+## Steam
+
+I wanted to deploy the game to Steam. This was because Rust was on Steam (contributing factor to [the downfall](#the-downfall)).
+
+> Rust sold 530,000 copies during 2020, and grossed $43 million during the year. [Source](https://www.gamedeveloper.com/business/how-did-rust-make-1-million-in-steam-revenue-in-a-day---twice-2)
+
+Also I needed a way for servers to keep track of a user's stats, so when a user logs on/off, they maintain their identity.
+
+There are a couple of good Steam libraries for Unity, both with their pros and cons:
+* [Steamworks.NET](https://steamworks.github.io/)
+* [Facepunch.Steamworks](https://github.com/Facepunch/Facepunch.Steamworks/)
+
+Facepunch.Steamworks is made by [Garry Newman](https://twitter.com/garrynewman), my idol, so of course I went with it. Also Steamworks.NET uses this horrible C++ style naming convention for everything:
+
+```cs
+public class SteamScript : MonoBehaviour {
+	protected Callback<GameOverlayActivated_t> m_GameOverlayActivated;
+
+	private void OnEnable() {
+		if (SteamManager.Initialized) {
+			m_GameOverlayActivated = Callback<GameOverlayActivated_t>.Create(OnGameOverlayActivated);
+		}
+	}
+
+	private void OnGameOverlayActivated(GameOverlayActivated_t pCallback) {
+		if(pCallback.m_bActive != 0) {
+			Debug.Log("Steam Overlay has been activated");
+		} else {
+			Debug.Log("Steam Overlay has been closed");
+		}
+	}
+}
+```
+
+Yuck.
+
+## The Downfall
+
+Many factors contributed to the downfall of Decay:
+
+* **Burning out** - At the time I was studying for my A Levels, and so if I wasn't revising or in school, I was at home working on Decay.
+* **Ridin' Solo** - Turns out making a fully open world low poly multiplayer survival game isn't achievable by yourself. Who would've thought.
+* **Technical Debt** - It felt like every time I wrote a bit of code, I refactored it weeks or even days later which was a massive waste of time.
+* **Money** - Pro tip: Don't develop a game in hopes of making money. 
+
+## Summary
+I have learnt so much in the time spent on this project, and I wouldn't change it for the world. The magic about learning is finding your limits, and this is a perfect example of that.
+
+If I was to come back to this project, the scale of the project would drastically decrease, maybe by dropping multiplayer, or not implementing and open-world map. 
+
+Who knows, I may pick up the project if I find some free time.
+
+## Photos and Videos
+
+I may move this to a separate post when I find time because I have ALOT of content on the development.
+
+<YouTube id="yyp_fsBvE_I" title="Decay development video" />
+
+<Figure src="/img/decay/decay-mainmenu.webp" width={1608} height={900} alt="A little farm which is seen from the main menu" caption="A little farm which is seen from the main menu" />
+
+<Clip src="/img/decay/decay-modularbuilding.mp4" width={1920} height={1080} alt="First working modular building system" caption="First working modular building system" controls />
+
+<Clip src="/img/decay/human-aiming.mp4" width={784} height={690} alt="Scuffed inverse kinematics system" caption="Scuffed inverse kinematics system" />

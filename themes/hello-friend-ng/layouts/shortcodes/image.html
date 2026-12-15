@@ -1,9 +1,0 @@
-<figure class="{{ with .Get "position"}}{{ . }}{{ else -}} left {{- end }}">
-    {{ if .Get "src" }}
-        <img src="{{ .Get "src" | safeURL }}" {{ with .Get "alt" }} alt="{{ . | plainify }}" {{ end }} {{ with .Get "loading" }} loading="{{ . }}" {{end}} {{ with .Get "style" }} style="{{ . | safeCSS }}" {{ end }} />
-    {{ end }}
-
-    {{ if .Get "figure" }}
-        <figcaption style="font-style:italic">{{ .Get "figure" }}</figcaption>
-    {{ end }}
-</figure>
